@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: stratonext-api-tracker
+    runtime: node
+    plan: starter
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Asia/Kolkata
+      - key: DATABASE_URL
+        sync: false            # paste your PostgreSQL connection string (Render Postgres / Supabase)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false            # first-login password for "admin" (must be changed on first login)
+      - key: GOOGLE_SHEET_ID
+        value: 1tszsuI52h__DyiXXoNvRE39dLpk-8899DvkJJv5ZefA
+      - key: GOOGLE_APPS_SCRIPT_URL
+        sync: false            # optional: the Apps Script /exec URL (can also be set in Settings)
+      - key: SHEET_SYNC_SECRET
+        sync: false            # optional: if set, must equal SYNC_SECRET in Code.gs

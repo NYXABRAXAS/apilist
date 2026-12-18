@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+backups/
+.env
+*.log
+.claude/settings.local.json
+~$*
+/StratoNext Api List.xlsx
+.claude/
+*.tsbuildinfo
