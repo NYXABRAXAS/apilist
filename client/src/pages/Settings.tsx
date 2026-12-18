@@ -8,7 +8,7 @@ import { Loading, ErrorBox, PageHead, Spinner, useToast } from '../components/ui
 import ChangePassword from './ChangePassword';
 
 export default function SettingsPage() {
-  const { user } = useAuth();
+  const { user, authRequired } = useAuth();
   const p = perms(user);
   const toast = useToast();
   const s = useFetch<any>('/settings');
@@ -118,10 +118,12 @@ export default function SettingsPage() {
         </div>
       )}
 
-      <div className="card mt">
-        <div className="card-h"><h3 className="row"><KeyRound size={17} /> Change my password</h3></div>
-        <div className="card-b"><ChangePassword /></div>
-      </div>
+      {authRequired && (
+        <div className="card mt">
+          <div className="card-h"><h3 className="row"><KeyRound size={17} /> Change my password</h3></div>
+          <div className="card-b"><ChangePassword /></div>
+        </div>
+      )}
     </>
   );
 }

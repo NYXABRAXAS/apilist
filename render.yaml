@@ -15,8 +15,6 @@ services:
         sync: false            # paste your PostgreSQL connection string (Render Postgres / Supabase)
       - key: JWT_SECRET
         generateValue: true
-      - key: ADMIN_PASSWORD
-        sync: false            # first-login password for "admin" (must be changed on first login)
       - key: GOOGLE_SHEET_ID
         value: 1tszsuI52h__DyiXXoNvRE39dLpk-8899DvkJJv5ZefA
       - key: GOOGLE_APPS_SCRIPT_URL

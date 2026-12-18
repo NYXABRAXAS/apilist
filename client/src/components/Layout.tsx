@@ -15,7 +15,7 @@ const TITLES: Record<string, string> = {
 };
 
 export default function Layout() {
-  const { user, logout } = useAuth();
+  const { user, logout, authRequired, displayName, setDisplayName } = useAuth();
   const p = perms(user);
   const loc = useLocation();
   const nav = useNavigate();
@@ -46,7 +46,7 @@ export default function Layout() {
     { to: '/mis', label: 'MIS Report', icon: FileBarChart2, show: true },
     { to: '/activity', label: 'Activity Logs', icon: History, show: true },
     { sec: 'Administration' },
-    { to: '/users', label: 'User Management', icon: UserCog, show: p.manageUsers },
+    { to: '/users', label: 'User Management', icon: UserCog, show: p.manageUsers && authRequired },
     { to: '/settings', label: 'Settings', icon: Settings, show: true },
   ];
 
@@ -75,11 +75,19 @@ export default function Layout() {
               <span className="dot" /><RefreshCw size={12} /><span className="txt">Synced {timeAgo(sync.last_sync_at)}</span>
             </span>
           )}
-          <div className="user-chip">
-            <div className="avatar">{user?.full_name?.[0]?.toUpperCase()}</div>
-            <div className="meta"><div>{user?.full_name}</div><small>{ROLE_LABEL[user?.role || '']}</small></div>
-            <button className="icon-btn" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut size={18} /></button>
-          </div>
+          {authRequired ? (
+            <div className="user-chip">
+              <div className="avatar">{user?.full_name?.[0]?.toUpperCase()}</div>
+              <div className="meta"><div>{user?.full_name}</div><small>{ROLE_LABEL[user?.role || '']}</small></div>
+              <button className="icon-btn" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut size={18} /></button>
+            </div>
+          ) : (
+            <button className="user-chip btn btn-ghost" title="Your name is saved as 'Updated By' on your changes. Click to change."
+              onClick={() => { const n = window.prompt('Your name (shown as "Updated By" on your changes):', displayName); if (n && n.trim()) setDisplayName(n); }}>
+              <div className="avatar">{displayName[0]?.toUpperCase()}</div>
+              <div className="meta" style={{ textAlign: 'left' }}><div>{displayName}</div><small>click to change name</small></div>
+            </button>
+          )}
         </header>
         <main className="content"><Outlet /></main>
       </div>

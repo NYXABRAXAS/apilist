@@ -59,7 +59,7 @@ async function main() {
   await new Promise((r) => mock.listen(MOCK, r));
 
   const server = spawn(process.execPath, [path.join(ROOT, 'server/src/index.js')], {
-    env: { ...process.env, PORT: String(PORT), DATABASE_URL: DB_URL, DISABLE_SHEET_SYNC: 'true', DISABLE_BACKUPS: 'true', JWT_SECRET: 'x',
+    env: { ...process.env, PORT: String(PORT), DATABASE_URL: DB_URL, AUTH_REQUIRED: 'true', DISABLE_SHEET_SYNC: 'true', DISABLE_BACKUPS: 'true', JWT_SECRET: 'x',
       GOOGLE_APPS_SCRIPT_URL: `http://localhost:${MOCK}/exec`, SHEET_SYNC_SECRET: SECRET, ADMIN_PASSWORD: 'Admin@123' },
     stdio: 'ignore',
   });

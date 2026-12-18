@@ -69,7 +69,7 @@ async function main() {
   await admin.end();
 
   const server = spawn(process.execPath, [path.join(ROOT, 'server/src/index.js')], {
-    env: { ...process.env, PORT: String(PORT), DATABASE_URL: DB_URL, DISABLE_SHEET_SYNC: 'true', DISABLE_BACKUPS: 'true', ADMIN_PASSWORD: 'Admin@123', JWT_SECRET: 'test-secret' },
+    env: { ...process.env, PORT: String(PORT), DATABASE_URL: DB_URL, AUTH_REQUIRED: 'true', DISABLE_SHEET_SYNC: 'true', DISABLE_BACKUPS: 'true', ADMIN_PASSWORD: 'Admin@123', JWT_SECRET: 'test-secret' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let log = '';

@@ -12,7 +12,10 @@ export const config = {
   databaseSsl: process.env.DATABASE_SSL
     ? process.env.DATABASE_SSL === 'true'
     : !/localhost|127\.0\.0\.1/.test(dbUrl),
-  jwtSecret: process.env.JWT_SECRET || 'dev-only-change-me',
+  // Open portal (no login) unless AUTH_REQUIRED=true. Everyone gets full access; the name they
+  // type in the portal is recorded as "Updated By" in the audit log.
+  authRequired: process.env.AUTH_REQUIRED === 'true',
+  jwtSecret:process.env.JWT_SECRET || 'dev-only-change-me',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '12h',
   corsOrigin: process.env.CORS_ORIGIN || '*',
   seedExcelPath: process.env.SEED_EXCEL_PATH || path.resolve(__dirname, '../../data/StratoNext Api List.xlsx'),

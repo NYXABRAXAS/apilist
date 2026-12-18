@@ -1,6 +1,10 @@
 const TOKEN_KEY = 'stx_token';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
+const NAME_KEY = 'stx_name';
+export const getUserName = () => localStorage.getItem(NAME_KEY) || '';
+export const setUserName = (n: string) => localStorage.setItem(NAME_KEY, n.trim());
+const nameHeader = (h: Record<string, string>) => { const n = getUserName(); if (n) h['X-User-Name'] = encodeURIComponent(n); return h; };
 export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
 
 export class ApiError extends Error {
@@ -20,6 +24,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   const headers: Record<string, string> = {};
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
+  nameHeader(headers);
   let body: BodyInit | undefined;
   if (opts.form) body = opts.form;
   else if (opts.body !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(opts.body); }
@@ -39,7 +44,9 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
 
 /** Download a file from an authenticated endpoint. */
 export async function download(path: string, fallbackName = 'download.xlsx') {
-  const res = await fetch(`/api${path}`, { headers: { Authorization: `Bearer ${getToken()}` } });
+  const headers: Record<string, string> = nameHeader({});
+  if (getToken()) headers.Authorization = `Bearer ${getToken()}`;
+  const res = await fetch(`/api${path}`, { headers });
   if (!res.ok) {
     let msg = `Download failed (${res.status})`;
     try { msg = (await res.json()).error || msg; } catch { /* ignore */ }

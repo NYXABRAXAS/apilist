@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import { query } from '../db.js';
 import { authenticate, signToken, editableFields } from '../auth.js';
+import { config } from '../config.js';
 
 const r = Router();
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many login attempts, try again later.' } });
@@ -11,6 +12,8 @@ const publicUser = (u) => ({
   id: u.id, username: u.username, full_name: u.full_name, email: u.email, role: u.role,
   owner_name: u.owner_name, must_change_password: u.must_change_password, editable_fields: editableFields(u.role),
 });
+
+r.get('/config', (req, res) => res.json({ authRequired: config.authRequired }));
 
 r.post('/login', loginLimiter, async (req, res) => {
   const { username, password } = req.body || {};

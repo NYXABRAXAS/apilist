@@ -83,7 +83,7 @@ r.get('/import/:token/errors', requireImportExport, async (req, res) => {
 
 // POST /api/excel/import/:token/confirm — apply the previewed changes in one transaction
 r.post('/import/:token/confirm', requireImportExport, async (req, res) => {
-  const { rows } = await query('SELECT * FROM import_sessions WHERE token=$1 AND user_id=$2', [req.params.token, req.user.id]);
+  const { rows } = await query('SELECT * FROM import_sessions WHERE token=$1 AND user_id IS NOT DISTINCT FROM $2', [req.params.token, req.user.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Import preview expired. Upload the file again.' });
   const session = rows[0];
   if (session.preview.headerErrors.length) return res.status(400).json({ error: 'Fix the column header errors before importing' });

@@ -19,15 +19,17 @@ import ActivityLogs from './pages/ActivityLogs';
 import UsersPage from './pages/Users';
 import SettingsPage from './pages/Settings';
 import ChangePassword from './pages/ChangePassword';
+import NamePrompt from './pages/NamePrompt';
 
 function Guard({ allow, children }: { allow: boolean; children: React.ReactNode }) {
   return allow ? <>{children}</> : <div className="alert alert-warn">You do not have access to this page.</div>;
 }
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { user, loading, authRequired, displayName } = useAuth();
   if (loading) return <Loading text="Starting portal…" />;
-  if (!user) return <Login />;
+  if (!authRequired && !displayName) return <NamePrompt />;
+  if (!user) return authRequired ? <Login /> : <Loading text="Connecting…" />;
   if (user.must_change_password) return <ChangePassword forced />;
   const p = perms(user);
   return (
@@ -44,7 +46,7 @@ function AppRoutes() {
         <Route path="export" element={<Guard allow={p.importExport}><ExportExcel /></Guard>} />
         <Route path="mis" element={<MisReport />} />
         <Route path="activity" element={<ActivityLogs />} />
-        <Route path="users" element={<Guard allow={p.manageUsers}><UsersPage /></Guard>} />
+        <Route path="users" element={<Guard allow={p.manageUsers && authRequired}><UsersPage /></Guard>} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

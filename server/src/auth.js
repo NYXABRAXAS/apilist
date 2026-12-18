@@ -9,7 +9,19 @@ export function signToken(user) {
 }
 
 /** Verifies the bearer token and loads the (still active) user on req.user. */
+/** Display name sent by the open portal (URI-encoded X-User-Name header). */
+function guestName(req) {
+  let n = req.headers['x-user-name'] || '';
+  try { n = decodeURIComponent(n); } catch { /* keep raw */ }
+  n = String(n).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
+  return n || 'Portal User';
+}
+
 export async function authenticate(req, res, next) {
+  if (!config.authRequired) {
+    req.user = { id: null, username: 'guest', full_name: guestName(req), email: null, role: 'ADMIN', owner_name: null, is_active: true, must_change_password: false };
+    return next();
+  }
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : req.query.access_token;
   if (!token) return res.status(401).json({ error: 'Not signed in' });

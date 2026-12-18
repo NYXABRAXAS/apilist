@@ -21,10 +21,10 @@ The PostgreSQL database is the single source of truth; **Excel** and the **Googl
 | MIS report | On-screen report (print / PDF) + multi-sheet Excel: summary KPIs, status, phase / category / developer, owner workload, integration & deployment, overdue, upcoming deadlines, blocked & remarks, ready to deploy, full detail, recent activity. Also written to an **MIS Report** tab in the Google Sheet. |
 | Google Sheet sync | Sheet → portal every minute (and instantly via trigger); portal → sheet on every save/import. Field-level 3-way merge. See [google-apps-script/README.md](google-apps-script/README.md). |
 | Audit | Every change (portal, Excel import, Google Sheet) with previous/new value, user, time, source, remarks. Never overwritten. Import, export and sync history. |
-| Users & roles | Admin, Project Manager, Developer (edits APIs where their *owner name* appears), Viewer. Forced password change on first login. |
+| Access | **Open by default — no login.** Each person enters their name once (saved in the browser) and it is recorded as *Updated By* in the audit log. Set `AUTH_REQUIRED=true` to switch on username/password login with roles: Admin, Project Manager, Developer, Viewer. |
 | Ops | Daily JSON backups (last 30), downloadable full backup, health check, rate-limited login, helmet, graceful shutdown. |
 
-### Role permissions
+### Role permissions (only when `AUTH_REQUIRED=true`)
 | | Admin | Project Manager | Developer | Viewer |
 |---|:-:|:-:|:-:|:-:|
 | View dashboard, list, reports, filters | ✔ | ✔ | ✔ | ✔ |
@@ -43,14 +43,15 @@ npm run install:all
 npm run build                              # builds the React app into client/dist
 npm start                                  # http://localhost:4000
 ```
-First start creates the tables, the `admin` user (password from `ADMIN_PASSWORD`, default `Admin@123`, must be changed at first login)
-and imports all records from `data/StratoNext Api List.xlsx`.
+First start creates the tables and imports all records from `data/StratoNext Api List.xlsx`.
+Open the portal, type your name, and you're in — no password. (With `AUTH_REQUIRED=true` an `admin` user is used,
+password from `ADMIN_PASSWORD`, default `Admin@123`, changed at first login.)
 
 Development with hot reload: `npm run dev:server` and `npm run dev:client` (http://localhost:5173, proxies `/api`).
 
 ## Deploy (Render)
 `render.yaml` is included: create a PostgreSQL database (Render or Supabase), then **New → Blueprint** with this repo,
-fill `DATABASE_URL` and `ADMIN_PASSWORD`. Use a paid (always-on) instance so the 1-minute sheet sync keeps running.
+fill `DATABASE_URL`. Use a paid (always-on) instance so the 1-minute sheet sync keeps running.
 Then follow [google-apps-script/README.md](google-apps-script/README.md) to switch on portal → sheet writing.
 
 ## Tests
