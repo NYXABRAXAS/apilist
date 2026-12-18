@@ -44,7 +44,7 @@ npm run build                              # builds the React app into client/di
 npm start                                  # http://localhost:4000
 ```
 First start creates the tables and imports all records from `data/StratoNext Api List.xlsx`.
-Open the portal, type your name, and you're in — no password. (With `AUTH_REQUIRED=true` an `admin` user is used,
+The dashboard opens directly — no login. (Optionally click the top-right corner to set your name for the audit log.) (With `AUTH_REQUIRED=true` an `admin` user is used,
 password from `ADMIN_PASSWORD`, default `Admin@123`, changed at first login.)
 
 Development with hot reload: `npm run dev:server` and `npm run dev:client` (http://localhost:5173, proxies `/api`).

@@ -2,11 +2,13 @@ services:
   - type: web
     name: stratonext-api-tracker
     runtime: node
-    plan: starter
+    plan: free               # change to "starter" for always-on (keeps the 1-minute sheet sync running)
     buildCommand: npm run install:all && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: "20"
       - key: NODE_ENV
         value: production
       - key: TZ

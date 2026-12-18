@@ -84,8 +84,8 @@ export default function Layout() {
           ) : (
             <button className="user-chip btn btn-ghost" title="Your name is saved as 'Updated By' on your changes. Click to change."
               onClick={() => { const n = window.prompt('Your name (shown as "Updated By" on your changes):', displayName); if (n && n.trim()) setDisplayName(n); }}>
-              <div className="avatar">{displayName[0]?.toUpperCase()}</div>
-              <div className="meta" style={{ textAlign: 'left' }}><div>{displayName}</div><small>click to change name</small></div>
+              <div className="avatar">{(displayName || 'U')[0].toUpperCase()}</div>
+              <div className="meta" style={{ textAlign: 'left' }}><div>{displayName || 'Guest'}</div><small>{displayName ? 'click to change name' : 'click to set your name'}</small></div>
             </button>
           )}
         </header>

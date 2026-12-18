@@ -19,16 +19,14 @@ import ActivityLogs from './pages/ActivityLogs';
 import UsersPage from './pages/Users';
 import SettingsPage from './pages/Settings';
 import ChangePassword from './pages/ChangePassword';
-import NamePrompt from './pages/NamePrompt';
 
 function Guard({ allow, children }: { allow: boolean; children: React.ReactNode }) {
   return allow ? <>{children}</> : <div className="alert alert-warn">You do not have access to this page.</div>;
 }
 
 function AppRoutes() {
-  const { user, loading, authRequired, displayName } = useAuth();
+  const { user, loading, authRequired } = useAuth();
   if (loading) return <Loading text="Starting portal…" />;
-  if (!authRequired && !displayName) return <NamePrompt />;
   if (!user) return authRequired ? <Login /> : <Loading text="Connecting…" />;
   if (user.must_change_password) return <ChangePassword forced />;
   const p = perms(user);
